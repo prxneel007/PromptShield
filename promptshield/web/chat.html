@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="promptshield-token" content="__CSRF_TOKEN__">
+  <title>PromptShield Chat</title>
+  <link rel="stylesheet" href="/chat.css"><script src="/chat.js" defer></script>
+</head>
+<body>
+<aside class="history" aria-label="Previous chats">
+  <button id="new-chat" type="button">+ New chat</button>
+  <h2>Previous chats</h2>
+  <nav id="chats"></nav>
+</aside>
+
+<div class="app">
+  <header class="bar">
+    <strong>PromptShield</strong>
+    <span class="live">● Live · llama3.2 on Ollama</span>
+    <label><input id="fresh" type="checkbox" checked> Fresh start</label>
+  </header>
+
+  <main id="log" aria-live="polite"></main>
+
+  <form id="composer" class="composer">
+    <div id="examples" class="examples" aria-label="Example attacks"></div>
+    <details>
+      <summary>Defense prompt <small id="memory-note"></small></summary>
+      <textarea id="prompt" rows="5" aria-label="Defense prompt" spellcheck="false"></textarea>
+    </details>
+    <div class="row">
+      <label class="attach" title="Upload attack file">+<input id="file" type="file" accept=".txt,text/plain" aria-label="Upload attack file"></label>
+      <textarea id="attack" rows="2" placeholder="Upload an attack file, pick an example, or paste one…" aria-label="Attack text"></textarea>
+      <button id="send" type="submit">Send</button>
+      <button id="stop" type="button" class="hidden">Stop</button>
+    </div>
+    <small id="filename"></small>
+  </form>
+</div>
+</body>
+</html>

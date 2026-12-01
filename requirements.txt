@@ -1,0 +1,2 @@
+# Optional Streamlit frontend only. The core CLI and built-in dashboard need no packages.
+streamlit>=1.40,<2
